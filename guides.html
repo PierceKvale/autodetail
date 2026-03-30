@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides - SafeWebsite Premium Car Care</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #d4af37;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            padding: 100px 60px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #d0d0d0;
+            max-width: 700px;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 100px 60px;
+            background: #0a0a0a;
+        }
+
+        .guide-intro {
+            max-width: 900px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .guide-intro h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .guide-intro p {
+            font-size: 18px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        /* Guides Grid */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .guide-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .guide-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .guide-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .guide-card .difficulty {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid #d4af37;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .guide-card p {
+            color: #999;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .guide-time {
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Detailed Guide Section */
+        .detailed-guide {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            padding: 60px;
+            margin-top: 80px;
+        }
+
+        .detailed-guide h2 {
+            font-size: 42px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .guide-section {
+            margin-bottom: 50px;
+        }
+
+        .guide-section h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .guide-section p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .guide-section ol, .guide-section ul {
+            margin-left: 25px;
+            color: #999;
+            line-height: 1.8;
+        }
+
+        .guide-section li {
+            margin-bottom: 15px;
+        }
+
+        .guide-section strong {
+            color: #fff;
+        }
+
+        .highlight-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid #d4af37;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 2px;
+        }
+
+        .highlight-box p {
+            color: #e0e0e0;
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 48px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            background: #e5c158;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 60px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: #d4af37;
+        }
+
+        .footer-col a, .footer-col p {
+            color: #999;
+            font-size: 13px;
+            line-height: 2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding-top: 30px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .page-header, .content, .detailed-guide {
+                padding: 60px 20px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">SafeWebsite</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="guides.html">Guides</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Detailing Guides</h1>
+        <p>Master the art of car detailing with our expert guides. From washing to ceramic coating application, learn the methods used by professionals.</p>
+    </section>
+
+    <!-- Guides Intro & Overview -->
+    <section class="content">
+        <div class="guide-intro">
+            <h2>Learn the Method. Trust the Results.</h2>
+            <p>Each guide is crafted by detailing experts and tested in real-world conditions. Follow along at your own pace and achieve professional-quality results on your own vehicle.</p>
+        </div>
+
+        <!-- Guides Grid -->
+        <div class="guides-grid">
+            <div class="guide-card fade-in">
+                <h3>Wash & Prep</h3>
+                <span class="difficulty">Beginner</span>
+                <p>Learn the proper two-bucket wash method, drying techniques, and essential prep work before applying any coatings or treatments.</p>
+                <div class="guide-time">⏱️ 30-45 minutes</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('wash-prep')">Read Guide</button>
+            </div>
+
+            <div class="guide-card fade-in">
+                <h3>Clay Bar Treatment</h3>
+                <span class="difficulty">Intermediate</span>
+                <p>Remove contamination and prepare your paint surface for maximum adhesion. A crucial step before ceramic coating or other protective treatments.</p>
+                <div class="guide-time">⏱️ 20-30 minutes</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('clay-bar')">Read Guide</button>
+            </div>
+
+            <div class="guide-card fade-in">
+                <h3>Ceramic Coating Application</h3>
+                <span class="difficulty">Advanced</span>
+                <p>Apply professional-grade ceramic coating for long-lasting protection. Includes prep, application technique, curing, and maintenance tips.</p>
+                <div class="guide-time">⏱️ 2-4 hours</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('ceramic-coating')">Read Guide</button>
+            </div>
+
+            <div class="guide-card fade-in">
+                <h3>Interior Detailing</h3>
+                <span class="difficulty">Beginner</span>
+                <p>Clean and protect your vehicle's interior. Vacuum, condition leather, clean glass, and preserve your cabin's premium appearance.</p>
+                <div class="guide-time">⏱️ 45-60 minutes</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('interior')">Read Guide</button>
+            </div>
+
+            <div class="guide-card fade-in">
+                <h3>Paint Protection Film Basics</h3>
+                <span class="difficulty">Advanced</span>
+                <p>Understand how protective film works, where to apply it, and how to maintain it for years of protection against chips and scratches.</p>
+                <div class="guide-time">⏱️ 1-3 hours</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('ppf')">Read Guide</button>
+            </div>
+
+            <div class="guide-card fade-in">
+                <h3>Maintenance & Care</h3>
+                <span class="difficulty">Beginner</span>
+                <p>Maintain your detailing work between professional sessions. Simple monthly and seasonal routines to keep your vehicle looking showroom-ready.</p>
+                <div class="guide-time">⏱️ 20-30 minutes</div>
+                <button class="btn btn-primary" onclick="scrollToGuide('maintenance')">Read Guide</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Guides -->
+    <section class="content">
+        <!-- Wash & Prep Guide -->
+        <div class="detailed-guide" id="wash-prep">
+            <h2>The Complete Wash & Prep Guide</h2>
+
+            <div class="guide-section">
+                <h3>What You'll Need</h3>
+                <ul>
+                    <li>Gentle Wash Duo (or pH-balanced car wash)</li>
+                    <li>Two buckets (one for soapy water, one for rinsing)</li>
+                    <li>Grit guards for both buckets</li>
+                    <li>Wash mitt or microfiber wash glove</li>
+                    <li>Microfiber drying towels</li>
+                    <li>Garden hose with spray nozzle</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Step-by-Step Process</h3>
+                <ol>
+                    <li><strong>Rinse the vehicle:</strong> Start by rinsing your entire car with water to remove loose dirt and debris. This reduces scratching during the wash phase.</li>
+                    <li><strong>Set up your buckets:</strong> Fill one bucket with soapy water and one with clean water. Place grit guards in both to catch sediment.</li>
+                    <li><strong>Wash from top to bottom:</strong> Start at the top of your vehicle and work downward. This ensures dirty water doesn't drip onto already-cleaned sections.</li>
+                    <li><strong>Rinse frequently:</strong> Dip your wash mitt in the clean water bucket after each section to remove trapped dirt before returning to the soap bucket.</li>
+                    <li><strong>Final rinse:</strong> After washing the entire vehicle, do a thorough final rinse with clean water. Ensure all soap is removed.</li>
+                    <li><strong>Dry immediately:</strong> Use clean microfiber towels to dry. Pat gently rather than rubbing to avoid water spotting.</li>
+                </ol>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Pro Tip:</strong> Always wash your car in shade or on an overcast day. Direct sunlight causes water and soap to dry too quickly, leaving spots and streaks.</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Common Mistakes to Avoid</h3>
+                <ul>
+                    <li>Using tap water for the rinse bucket (sediment will recontaminate your wash mitt)</li>
+                    <li>Washing in direct sunlight</li>
+                    <li>Using regular dish soap (too harsh on clear coat)</li>
+                    <li>Rubbing wet surfaces instead of patting dry</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Clay Bar Guide -->
+        <div class="detailed-guide" id="clay-bar">
+            <h2>Clay Bar Treatment Mastery</h2>
+
+            <div class="guide-section">
+                <h3>What You'll Need</h3>
+                <ul>
+                    <li>Clay bar (automotive grade)</li>
+                    <li>Clay bar lubricant or detail spray</li>
+                    <li>Microfiber towels</li>
+                    <li>Spray bottle with water</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Step-by-Step Process</h3>
+                <ol>
+                    <li><strong>Wash your vehicle:</strong> Always clay after a complete wash. Your paint must be clean before clay treatment.</li>
+                    <li><strong>Knead the clay:</strong> Flatten the clay bar into a thin pancake shape with your hands. This increases surface area for contact.</li>
+                    <li><strong>Apply lubricant:</strong> Spray a section of your car (about 2'x2') with clay lubricant. This prevents the clay from sticking or marring the paint.</li>
+                    <li><strong>Use light pressure:</strong> Gently glide the clay bar across the lubricated section using back-and-forth motions. You should feel the paint getting smoother.</li>
+                    <li><strong>Fold and reset:</strong> Fold the clay to expose a clean surface. If it becomes dirty or torn, discard it and start with a fresh bar.</li>
+                    <li><strong>Repeat sections:</strong> Work across the entire vehicle in manageable 2'x2' sections.</li>
+                    <li><strong>Final wipe:</strong> Once complete, lightly wipe the entire vehicle with a clean microfiber towel to remove residual lubricant.</li>
+                </ol>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Pro Tip:</strong> After clay treatment, your paint will feel glass-smooth. This is the perfect time to apply protective coatings for maximum adhesion.</p>
+            </div>
+        </div>
+
+        <!-- Ceramic Coating Guide -->
+        <div class="detailed-guide" id="ceramic-coating">
+            <h2>Professional Ceramic Coating Application</h2>
+
+            <div class="guide-section">
+                <h3>Pre-Application Preparation</h3>
+                <ul>
+                    <li>Perform complete wash</li>
+                    <li>Clay bar treatment</li>
+                    <li>Isopropyl alcohol wipe-down (removes residue)</li>
+                    <li>Ensure surface is completely dry</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Step-by-Step Application</h3>
+                <ol>
+                    <li><strong>Work in sections:</strong> Divide your vehicle into manageable sections (hood, roof, doors, fenders, etc.)</li>
+                    <li><strong>Apply coating:</strong> Using the provided applicator, apply thin, even layers in circular motions. Less is more with ceramic coatings.</li>
+                    <li><strong>Let it flash:</strong> Wait 1-2 minutes between coats. You should see a haze forming on the paint—this is normal.</li>
+                    <li><strong>Buff gently:</strong> Using a clean microfiber towel, gently buff away excess product in light circular motions.</li>
+                    <li><strong>Multiple coats:</strong> For best results, apply 2-3 thin coats rather than one thick coat.</li>
+                    <li><strong>Curing time:</strong> Allow 24 hours before washing and 7 days before exposing to rain.</li>
+                </ol>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Pro Tip:</strong> Apply coating in a cool, shaded area. Overheating accelerates flashing and makes application more difficult.</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Post-Application Care</h3>
+                <p>For the first week after application, avoid washing or exposing your vehicle to harsh conditions. After curing, maintain with gentle washing and occasional top-up coats as recommended by the manufacturer.</p>
+            </div>
+        </div>
+
+        <!-- Interior Detail Guide -->
+        <div class="detailed-guide" id="interior">
+            <h2>Complete Interior Detailing Guide</h2>
+
+            <div class="guide-section">
+                <h3>What You'll Need</h3>
+                <ul>
+                    <li>Vacuum cleaner with attachments</li>
+                    <li>Interior Leather Conditioner</li>
+                    <li>Glass cleaner</li>
+                    <li>Microfiber towels</li>
+                    <li>Soft brushes for vents</li>
+                    <li>Detailing spray</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Step-by-Step Process</h3>
+                <ol>
+                    <li><strong>Remove items:</strong> Clear all personal items and trash from the vehicle interior.</li>
+                    <li><strong>Vacuum thoroughly:</strong> Vacuum seats, floor mats, under seats, and trunk. Use attachments for vents and crevices.</li>
+                    <li><strong>Condition leather:</strong> Apply Interior Leather Conditioner to all leather surfaces. Buff with a soft microfiber towel.</li>
+                    <li><strong>Clean dashboard:</strong> Use a soft cloth and detailing spray to gently clean the dashboard, steering wheel, and trim.</li>
+                    <li><strong>Clean windows:</strong> Use glass cleaner and microfiber towels for streak-free clarity.</li>
+                    <li><strong>Clean vents:</strong> Use soft brushes to dislodge dust from air vents.</li>
+                    <li><strong>Final inspection:</strong> Review all surfaces and touch up as needed.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Paint Protection Film Guide -->
+        <div class="detailed-guide" id="ppf">
+            <h2>Paint Protection Film: What You Need to Know</h2>
+
+            <div class="guide-section">
+                <h3>Best Areas for Protection</h3>
+                <ul>
+                    <li>Front bumper and hood (high-impact zone)</li>
+                    <li>Door handles and mirrors (scratch prevention)</li>
+                    <li>Headlight area (rock protection)</li>
+                    <li>Full front end (comprehensive protection)</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Benefits of PPF</h3>
+                <ul>
+                    <li>Self-healing properties repair minor scratches with heat</li>
+                    <li>Clear formula maintains original paint color</li>
+                    <li>Protects against UV damage and acid rain</li>
+                    <li>Reduces maintenance needs</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Pro Tip:</strong> Professional installation is highly recommended. Complex curves and contours require expertise to prevent bubbling or misalignment.</p>
+            </div>
+
+            <div class="guide-section">
+                <h3>Maintenance</h3>
+                <p>PPF requires minimal maintenance. Simply wash normally with your preferred car wash. Avoid waxing over PPF—it's unnecessary and can cause buildup. If you notice yellowing or significant damage after several years, the film can be removed and reapplied.</p>
+            </div>
+        </div>
+
+        <!-- Maintenance Guide -->
+        <div class="detailed-guide" id="maintenance">
+            <h2>Ongoing Maintenance & Care</h2>
+
+            <div class="guide-section">
+                <h3>Monthly Routine</h3>
+                <ol>
+                    <li>Wash using the two-bucket method</li>
+                    <li>Dry thoroughly with microfiber towels</li>
+                    <li>Apply quick detailing spray for extra shine</li>
+                    <li>Condition interior surfaces as needed</li>
+                </ol>
+            </div>
+
+            <div class="guide-section">
+                <h3>Seasonal Care</h3>
+                <ul>
+                    <li><strong>Spring:</strong> Deep clean after winter. Check ceramic coating integrity.</li>
+                    <li><strong>Summer:</strong> Increase wash frequency due to UV exposure. Consider UV protectant products.</li>
+                    <li><strong>Fall:</strong> Remove leaves and debris. Clean gutters and drains.</li>
+                    <li><strong>Winter:</strong> Wash more frequently due to salt and road chemicals. Park in cover when possible.</li>
+                </ul>
+            </div>
+
+            <div class="guide-section">
+                <h3>Annual Deep Detailing</h3>
+                <p>Once per year, consider a full detailing session: wash, clay bar treatment, polish if needed, ceramic coating refresh, and interior deep clean. This maintains your vehicle's premium appearance and protective coatings.</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Remember:</strong> Prevention is easier than correction. Regular maintenance extends the life of your vehicle's appearance and protective treatments by years.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="#">Our Story</a><br>
+                <a href="#">Team</a><br>
+                <a href="#">Careers</a><br>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="contact.html">Request a Quote</a><br>
+                <a href="guides.html">Guides</a><br>
+                <a href="contact.html#faq">FAQs</a><br>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="contact.html">Contact Us</a><br>
+                <a href="#">FAQs</a><br>
+                <a href="#">Shipping Info</a><br>
+                <a href="#">Returns</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="#">Instagram</a><br>
+                <a href="#">YouTube</a><br>
+                <a href="#">Facebook</a><br>
+                <a href="#">Newsletter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SafeWebsite. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a> | <a href="#" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToGuide(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Add fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.guide-card').forEach(el => {
+            observer.observe(el);
+        });
+
+
+    </script>
+</body>
+</html>
